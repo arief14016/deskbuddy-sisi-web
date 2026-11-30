@@ -1,0 +1,9 @@
+services:
+  sisi-web:
+    build:
+      context: .
+      args:
+        PUBLIC_INTEREST_URL: ${PUBLIC_INTEREST_URL:-}
+    ports:
+      - "${SISI_WEB_PORT:-127.0.0.1:8088}:80"
+    restart: unless-stopped
