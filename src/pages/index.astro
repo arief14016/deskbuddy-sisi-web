@@ -1,11 +1,870 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
+const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
 ---
 
 <Layout>
-	<Welcome />
+    <main>
+        <header class="site-header">
+            <nav class="wrap nav" aria-label="Navigasi utama">
+                <a class="brand" href="#top">
+                    <img
+                        src="/images/sisi/logo-sisi.png"
+                        alt="Sisi"
+                        width="2172"
+                        height="724"
+                    />
+                </a>
+                <a href="#demo">
+                    Coba demo <span aria-hidden="true">↗</span>
+                </a>
+            </nav>
+        </header>
+        <section class="hero wrap" id="top">
+            <div class="hero-copy">
+                <h1>
+                    Teman kecil
+                    <br />
+                    di sisimu.
+                </h1>
+                <p class="intro">
+                    Sisi adalah teman kecil di meja kerjamu. Kirim chat dan
+                    lihat ekspresinya berubah di layar.
+                </p>
+                <a class="button" href="#demo">
+                    Coba demo <span aria-hidden="true">↓</span>
+                </a>
+            </div>
+            <figure class="hero-art">
+                <div class="device" aria-hidden="true">
+                    <div class="screen">
+                        <span class="device-eye"></span>
+                        <span class="device-eye"></span>
+                    </div>
+                    <span class="device-base"></span>
+                </div>
+                <figcaption>Konsep casing</figcaption>
+            </figure>
+        </section>
+        <section class="demo-section" id="demo">
+            <div class="wrap">
+                <div class="section-heading">
+                    <h2>
+                        Kirim chat,
+                        <br />
+                        lihat reaksinya.
+                    </h2>
+                    <span class="sim-label">
+                        <i></i> Simulasi interaksi
+                    </span>
+                </div>
+                <div class="demo-grid">
+                    <div class="demo-visual">
+                        <div
+                            class="device demo-device"
+                            id="face"
+                            aria-label="Mata Momo dalam ekspresi siaga"
+                        >
+                            <div class="screen">
+                                <span class="device-eye"></span>
+                                <span class="device-eye"></span>
+                            </div>
+                            <span class="device-base"></span>
+                        </div>
+                        <p class="face-caption" id="faceCaption">
+                            Mata siaga
+                        </p>
+                    </div>
+                    <div class="demo-controls">
+                        <div
+                            class="steps"
+                            role="group"
+                            aria-label="Tahapan demo"
+                        >
+                            <button
+                                type="button"
+                                class="step active"
+                                data-step="0"
+                                aria-pressed="true"
+                            >
+                                Kirim pesan
+                            </button>
+                            <button
+                                type="button"
+                                class="step"
+                                data-step="1"
+                                aria-pressed="false"
+                            >
+                                Momo berpikir
+                            </button>
+                            <button
+                                type="button"
+                                class="step"
+                                data-step="2"
+                                aria-pressed="false"
+                            >
+                                Balasan muncul
+                            </button>
+                        </div>
+                        <p class="hint" id="stepHint" aria-live="polite">
+                            Pesan terkirim
+                        </p>
+                        <div class="chat-panel">
+                            <div class="chat-top">
+                                <span class="avatar">m</span>
+                                <div>
+                                    <strong>Momo</strong>
+                                    <small>teman kecilmu</small>
+                                </div>
+                                <span class="online"></span>
+                            </div>
+                            <div
+                                class="messages"
+                                aria-live="polite"
+                                aria-atomic="true"
+                            >
+                                <div class="bubble you" id="userMessage">
+                                    Temenin aku kerja, ya.
+                                </div>
+                                <div class="thinking" id="thinking" hidden>
+                                    <i></i>
+                                    <i></i>
+                                    <i></i>
+                                    <span>Momo berpikir</span>
+                                </div>
+                                <div
+                                    class="bubble momo"
+                                    id="momoReply"
+                                    hidden
+                                ></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="personal wrap">
+            <div class="setup-visual">
+                <div class="setup-card">
+                    <span class="setup-icon">s</span>
+                    <label>Nama perangkat</label>
+                    <div class="name-field">
+                        Momo <span>✎</span>
+                    </div>
+                    <small>Nama ini bisa kamu ubah kapan saja.</small>
+                </div>
+            </div>
+            <div class="personal-copy">
+                <h2>
+                    Kasih nama
+                    <br />
+                    sesukamu.
+                </h2>
+                <p class="intro">
+                    Momo cuma contoh. Kamu bisa pilih nama sendiri untuk Sisi
+                    milikmu.
+                </p>
+            </div>
+        </section>
+        <section class="interest">
+            <div class="wrap interest-inner">
+                <div>
+                    <p class="kicker">Batch pertama</p>
+                    {interestUrl ? (
+                        <h2>
+                            Mau tahu kapan
+                            <br />
+                            Sisi siap?
+                        </h2>
+                    ) : (
+                        <>
+                            <h2>Sisi sedang kami siapkan.</h2>
+                            <p class="closed-note">
+                                Pendaftaran minat belum dibuka.
+                            </p>
+                        </>
+                    )}
+                </div>
+                <div class="interest-action">
+                    {interestUrl && (
+                        <>
+                            <p>
+                                Daftar untuk dapat kabar saat batch pertama
+                                siap.
+                            </p>
+                            <a
+                                class="button button-light"
+                                href={interestUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Saya tertarik <span aria-hidden="true">↗</span>
+                            </a>
+                        </>
+                    )}
+                </div>
+            </div>
+        </section>
+        <footer class="wrap footer">
+            <a class="brand" href="#top">
+                <img
+                    src="/images/sisi/logo-sisi.png"
+                    alt="Sisi"
+                    width="2172"
+                    height="724"
+                />
+            </a>
+            <span>Teman kecil di sisimu.</span>
+            <a href="#top">Kembali ke atas ↑</a>
+        </footer>
+    </main>
+    <script>
+        const stages = [
+            {
+                user: "Temenin aku kerja, ya.",
+                reply: "",
+                status: "Pesan terkirim",
+                face: "Mata siaga",
+                expression: "alert",
+            },
+            {
+                user: "Temenin aku kerja, ya.",
+                reply: "",
+                status: "Momo sedang berpikir",
+                face: "Momo berpikir",
+                expression: "thinking",
+            },
+            {
+                user: "Temenin aku kerja, ya.",
+                reply: "Siap, aku temenin.",
+                status: "Balasan muncul",
+                face: "Momo senang",
+                expression: "happy",
+            },
+        ];
+        const buttons = [...document.querySelectorAll(".step")];
+        const setStage = (index) => {
+            const stage = stages[index];
+            document.querySelector("#userMessage").textContent = stage.user;
+            const reply = document.querySelector("#momoReply");
+            reply.textContent = stage.reply;
+            reply.hidden = !stage.reply;
+            document.querySelector("#thinking").hidden = index !== 1;
+            document.querySelector("#faceCaption").textContent = stage.face;
+            document.querySelector("#face").className =
+                `device demo-device ${stage.expression}`;
+            document
+                .querySelector("#face")
+                .setAttribute("aria-label", stage.face);
+            document.querySelector("#stepHint").textContent = stage.status;
+            buttons.forEach((button, i) => {
+                button.classList.toggle("active", i === index);
+                button.setAttribute("aria-pressed", String(i === index));
+            });
+        };
+        buttons.forEach((button) =>
+            button.addEventListener("click", () =>
+                setStage(Number(button.dataset.step)),
+            ),
+        );
+        setStage(0);
+    </script>
+    <style>
+        :global(*) {
+            box-sizing: border-box;
+        }
+        :global(html) {
+            scroll-behavior: smooth;
+            scroll-padding-top: 76px;
+        }
+        :global(body) {
+            margin: 0;
+            background: #f7f8f4;
+            color: #17242c;
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                "Segoe UI",
+                sans-serif;
+        }
+        :global(a) {
+            color: inherit;
+            text-decoration: none;
+        }
+        :global(button) {
+            font: inherit;
+        }
+        .wrap {
+            width: min(1120px, calc(100% - 64px));
+            margin-inline: auto;
+        }
+        .site-header {
+            border-bottom: 1px solid #e5e9e4;
+        }
+        .nav {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav > a:last-child {
+            font-size: 14px;
+            font-weight: 650;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            flex: none;
+        }
+        .brand img {
+            display: block;
+            width: 160px;
+            max-width: 100%;
+            height: auto;
+        }
+        .hero {
+            min-height: 495px;
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            align-items: center;
+            gap: 44px;
+            padding-block: 54px;
+        }
+        .hero h1,
+        .section-heading h2,
+        .personal h2,
+        .interest h2 {
+            font-size: clamp(48px, 6.2vw, 74px);
+            line-height: 1;
+            letter-spacing: -0.065em;
+            margin: 0;
+            font-weight: 720;
+        }
+        .intro {
+            font-size: 17px;
+            line-height: 1.65;
+            color: #536268;
+            max-width: 410px;
+            margin: 22px 0 25px;
+        }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            background: #c7f466;
+            color: #1a292f;
+            padding: 15px 20px;
+            border: 0;
+            border-radius: 7px;
+            font-weight: 740;
+            font-size: 14px;
+            min-height: 50px;
+            cursor: pointer;
+            transition:
+                transform 0.2s,
+                background 0.2s;
+        }
+        .button:hover {
+            transform: translateY(-2px);
+            background: #b8e858;
+        }
+        .button:focus-visible,
+        .step:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #267d81;
+            outline-offset: 4px;
+        }
+        .hero-art {
+            margin: 0;
+            height: 400px;
+            position: relative;
+            display: grid;
+            place-items: center;
+            background: #d9efec;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .hero-art figcaption {
+            position: absolute;
+            right: 15px;
+            bottom: 14px;
+            background: #f7f8f4;
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 650;
+        }
+        .device {
+            width: 185px;
+            height: 276px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .screen {
+            width: 174px;
+            height: 110px;
+            border-radius: 22px;
+            background: #202b36;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            box-shadow: inset 0 0 0 5px #33424b;
+        }
+        .device-eye {
+            width: 20px;
+            height: 31px;
+            border-radius: 50%;
+            background: #b9f1e7;
+            transition: all 0.25s;
+        }
+        .device-base {
+            width: 158px;
+            height: 96px;
+            background: #34434b;
+            border-radius: 10px 10px 28px 28px;
+            position: relative;
+            margin-top: -1px;
+        }
+        .device-base:after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 13px;
+            border-radius: 0 0 28px 28px;
+            background: #202b36;
+        }
+        .demo-section {
+            background: #e8f1ec;
+            padding: 64px 0 68px;
+        }
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+        .section-heading h2,
+        .personal h2,
+        .interest h2 {
+            font-size: clamp(40px, 4.8vw, 56px);
+        }
+        .sim-label {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            color: #365e5b;
+            background: #d4e5da;
+            padding: 10px 14px;
+            border-radius: 40px;
+            margin-bottom: 4px;
+        }
+        .sim-label i,
+        .online {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #59a874;
+        }
+        .demo-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 22px;
+            align-items: stretch;
+        }
+        .demo-visual {
+            min-height: 365px;
+            position: relative;
+            border-radius: 8px;
+            background: #b9ddd8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+        }
+        .demo-device {
+            transform: scale(0.83);
+            margin-block: -22px;
+        }
+        .face-caption {
+            margin: 0;
+            font-size: 13px;
+            color: #304b4a;
+            font-weight: 650;
+        }
+        .demo-controls {
+            display: flex;
+            flex-direction: column;
+        }
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+        }
+        .step {
+            border: 1px solid #d9e4dc;
+            background: #fff;
+            border-radius: 6px;
+            padding: 11px 8px;
+            color: #536268;
+            font-size: 12px;
+            cursor: pointer;
+            min-height: 50px;
+        }
+        .step.active {
+            border-color: #80ae8c;
+            background: #f0f8ed;
+            color: #243731;
+            font-weight: 700;
+        }
+        .hint {
+            font-size: 13px;
+            color: #547568;
+            margin: 13px 0;
+        }
+        .chat-panel {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            flex: 1;
+        }
+        .chat-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #edf0ed;
+            padding-bottom: 15px;
+        }
+        .avatar {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #c7f466;
+            font-size: 20px;
+            font-weight: 750;
+        }
+        .chat-top strong,
+        .chat-top small {
+            display: block;
+        }
+        .chat-top small {
+            font-size: 12px;
+            color: #83918d;
+            margin-top: 3px;
+        }
+        .online {
+            margin-left: auto;
+        }
+        .messages {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 22px 0 6px;
+            min-height: 97px;
+        }
+        .bubble {
+            font-size: 14px;
+            line-height: 1.5;
+            padding: 12px 14px;
+            border-radius: 14px;
+            max-width: 88%;
+        }
+        .bubble.momo {
+            align-self: flex-start;
+            background: #eff4ef;
+            border-bottom-left-radius: 4px;
+        }
+        .bubble.you {
+            align-self: flex-end;
+            background: #d5eddf;
+            border-bottom-right-radius: 4px;
+        }
+        .thinking {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #71827d;
+            font-size: 12px;
+            padding: 0 0 8px;
+        }
+        .thinking[hidden] {
+            display: none;
+        }
+        .thinking i {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #6aa393;
+            animation: pulse 0.9s infinite alternate;
+        }
+        .thinking i:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .thinking i:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        .thinking span {
+            margin-left: 5px;
+        }
+        .device.thinking .device-eye {
+            height: 9px;
+            border-radius: 8px 8px 3px 3px;
+            transform: translateY(-5px);
+        }
+        .device.happy .device-eye {
+            height: 16px;
+            border-radius: 50% 50% 3px 3px;
+            transform: translateY(-3px);
+        }
+        .personal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+            padding-block: 78px;
+        }
+        .setup-visual {
+            height: 300px;
+            background: #f0e9d6;
+            display: grid;
+            place-items: center;
+        }
+        .setup-card {
+            width: min(320px, calc(100% - 40px));
+            padding: 23px;
+            background: #fff;
+            border: 1px solid #e7e5da;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px #27352b12;
+        }
+        .setup-icon {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            background: #c7f466;
+            border-radius: 10px;
+            font-weight: 800;
+            margin-bottom: 19px;
+        }
+        .setup-card label,
+        .setup-card small {
+            display: block;
+            color: #78847e;
+            font-size: 12px;
+        }
+        .name-field {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0 13px;
+            padding: 13px;
+            border: 1px solid #dce4dd;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 650;
+        }
+        .name-field span {
+            color: #6c8881;
+        }
+        .setup-card small {
+            font-size: 11px;
+        }
+        .personal .intro {
+            margin-bottom: 0;
+        }
+        .interest {
+            background: #243c3d;
+            color: #f6f8f1;
+            padding: 62px 0;
+        }
+        .interest-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+        .kicker {
+            font-size: 13px;
+            color: #b8d5a0;
+            font-weight: 700;
+            margin: 0 0 15px;
+        }
+        .interest h2 {
+            font-size: clamp(42px, 5vw, 56px);
+        }
+        .interest-action {
+            max-width: 340px;
+        }
+        .interest-action p {
+            color: #d2ddd5;
+            line-height: 1.6;
+            margin: 0 0 18px;
+        }
+        .button-light {
+            background: #c7f466;
+        }
+        .interest-action .closed-note {
+            margin: 0;
+        }
+        .footer {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #72807b;
+            font-size: 12px;
+        }
+        .footer .brand {
+            color: #17242c;
+        }
+        .footer > a:last-child {
+            font-weight: 650;
+        }
+        @keyframes pulse {
+            to {
+                opacity: 0.25;
+                transform: translateY(-2px);
+            }
+        }
+        @media (max-width: 700px) {
+            .wrap {
+                width: calc(100% - 40px);
+            }
+            .nav {
+                height: 64px;
+            }
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 26px;
+                padding-block: 43px 38px;
+                min-height: auto;
+            }
+            .hero h1 {
+                font-size: 54px;
+            }
+            .hero .intro {
+                font-size: 15px;
+                margin: 17px 0 21px;
+            }
+            .hero-art {
+                height: 320px;
+            }
+            .demo-section {
+                padding: 50px 0;
+            }
+            .section-heading {
+                display: block;
+                margin-bottom: 21px;
+            }
+            .section-heading h2 {
+                font-size: 42px;
+            }
+            .sim-label {
+                width: max-content;
+                margin-top: 17px;
+            }
+            .demo-grid {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+            .demo-visual {
+                min-height: 270px;
+                order: 0;
+            }
+            .demo-device {
+                transform: scale(0.69);
+                margin-block: -39px;
+            }
+            .demo-controls {
+                display: contents;
+            }
+            .steps {
+                order: 1;
+                gap: 5px;
+            }
+            .step {
+                font-size: 10px;
+                padding: 9px 4px;
+                min-height: 54px;
+            }
+            .hint {
+                order: 2;
+                margin: 0 0 3px;
+            }
+            .chat-panel {
+                order: 3;
+                min-height: 145px;
+                padding: 16px;
+            }
+            .messages {
+                min-height: 81px;
+                padding-top: 16px;
+            }
+            .personal {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding-block: 58px;
+            }
+            .setup-visual {
+                height: 260px;
+                order: 2;
+            }
+            .personal-copy {
+                order: 1;
+            }
+            .personal h2 {
+                font-size: 44px;
+            }
+            .personal .intro {
+                font-size: 15px;
+                margin-top: 15px;
+            }
+            .interest {
+                padding: 50px 0;
+            }
+            .interest-inner {
+                display: block;
+            }
+            .interest h2 {
+                font-size: 45px;
+            }
+            .interest-action {
+                margin-top: 23px;
+            }
+            .footer {
+                min-height: 94px;
+                flex-wrap: wrap;
+                gap: 8px;
+                padding-block: 16px;
+            }
+            .footer > span {
+                order: 3;
+                width: 100%;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            :global(html) {
+                scroll-behavior: auto;
+            }
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </Layout>
