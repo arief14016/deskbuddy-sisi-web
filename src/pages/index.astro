@@ -5,8 +5,22 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
 
 <Layout>
     <main>
-        <header class="site-header">
-            <nav class="wrap nav" aria-label="Navigasi utama">
+        <section class="hero" id="top">
+            <div class="dots dots-top" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+            </div>
+            <div class="dots dots-bottom" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+            </div>
+            <header class="wrap header">
                 <a class="brand" href="#top">
                     <img
                         src="/images/sisi/logo-sisi.png"
@@ -15,45 +29,56 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
                         height="724"
                     />
                 </a>
-                <a href="#demo">
-                    Coba demo <span aria-hidden="true">↗</span>
-                </a>
-            </nav>
-        </header>
-        <section class="hero wrap" id="top">
-            <div class="hero-copy">
-                <h1>
-                    Teman kecil
-                    <br />
-                    di sisimu.
-                </h1>
-                <p class="intro">
-                    Sisi adalah teman kecil di meja kerjamu. Kirim chat dan
-                    lihat ekspresinya berubah di layar.
-                </p>
-                <a class="button" href="#demo">
-                    Coba demo <span aria-hidden="true">↓</span>
-                </a>
-            </div>
-            <figure class="hero-art">
-                <div class="device" aria-hidden="true">
-                    <div class="screen">
-                        <span class="device-eye"></span>
-                        <span class="device-eye"></span>
-                    </div>
-                    <span class="device-base"></span>
-                </div>
-                <figcaption>Konsep casing</figcaption>
-            </figure>
-        </section>
-        <section class="demo-section" id="demo">
-            <div class="wrap">
-                <div class="section-heading">
-                    <h2>
-                        Kirim chat,
+            </header>
+            <div class="wrap hero-inner">
+                <div class="hero-copy">
+                    <h1>
+                        Teman kecil
                         <br />
-                        lihat reaksinya.
-                    </h2>
+                        di sisimu.
+                    </h1>
+                    <p class="intro">
+                        Sisi adalah teman kecil di meja kerjamu. Kirim chat dan
+                        lihat ekspresinya berubah di layar.
+                    </p>
+                    {interestUrl ? (
+                        <a
+                            class="button"
+                            href={interestUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Saya tertarik
+                        </a>
+                    ) : (
+                        <p class="closed-note">
+                            Pendaftaran minat belum dibuka.
+                        </p>
+                    )}
+                </div>
+                <figure class="hero-art">
+                    <div class="device" aria-hidden="true">
+                        <div class="screen">
+                            <i></i>
+                            <i></i>
+                        </div>
+                        <span class="device-base"></span>
+                    </div>
+                    <figcaption>Konsep casing</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="demo" id="demo">
+            <div class="wrap">
+                <div class="demo-heading">
+                    <div>
+                        <h2>
+                            Kirim chat,
+                            <br />
+                            lihat reaksinya.
+                        </h2>
+                        <p>Kirim pesan, dan lihat Momo merespons langsung.</p>
+                    </div>
                     <span class="sim-label">
                         <i></i> Simulasi interaksi
                     </span>
@@ -66,14 +91,12 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
                             aria-label="Mata Momo dalam ekspresi siaga"
                         >
                             <div class="screen">
-                                <span class="device-eye"></span>
-                                <span class="device-eye"></span>
+                                <i></i>
+                                <i></i>
                             </div>
                             <span class="device-base"></span>
                         </div>
-                        <p class="face-caption" id="faceCaption">
-                            Mata siaga
-                        </p>
+                        <p id="faceCaption">Mata siaga</p>
                     </div>
                     <div class="demo-controls">
                         <div
@@ -82,24 +105,24 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
                             aria-label="Tahapan demo"
                         >
                             <button
-                                type="button"
                                 class="step active"
+                                type="button"
                                 data-step="0"
                                 aria-pressed="true"
                             >
                                 Kirim pesan
                             </button>
                             <button
-                                type="button"
                                 class="step"
+                                type="button"
                                 data-step="1"
                                 aria-pressed="false"
                             >
                                 Momo berpikir
                             </button>
                             <button
-                                type="button"
                                 class="step"
+                                type="button"
                                 data-step="2"
                                 aria-pressed="false"
                             >
@@ -109,11 +132,11 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
                         <p class="hint" id="stepHint" aria-live="polite">
                             Pesan terkirim
                         </p>
-                        <div class="chat-panel">
+                        <div class="chat">
                             <div class="chat-top">
                                 <span class="avatar">m</span>
                                 <div>
-                                    <strong>Momo</strong>
+                                    <b>Momo</b>
                                     <small>teman kecilmu</small>
                                 </div>
                                 <span class="online"></span>
@@ -141,67 +164,54 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
-        <section class="personal wrap">
-            <div class="setup-visual">
-                <div class="setup-card">
-                    <span class="setup-icon">s</span>
-                    <label>Nama perangkat</label>
-                    <div class="name-field">
-                        Momo <span>✎</span>
+                <div class="personal">
+                    <div>
+                        <h2>Kasih nama sesukamu.</h2>
+                        <p>
+                            Momo cuma contoh. Kamu bisa pilih nama sendiri untuk
+                            Sisi milikmu.
+                        </p>
                     </div>
-                    <small>Nama ini bisa kamu ubah kapan saja.</small>
+                    <div class="setup">
+                        <label>Nama perangkat</label>
+                        <strong>Momo</strong>
+                    </div>
                 </div>
-            </div>
-            <div class="personal-copy">
-                <h2>
-                    Kasih nama
-                    <br />
-                    sesukamu.
-                </h2>
-                <p class="intro">
-                    Momo cuma contoh. Kamu bisa pilih nama sendiri untuk Sisi
-                    milikmu.
-                </p>
             </div>
         </section>
         <section class="interest">
             <div class="wrap interest-inner">
                 <div>
                     <p class="kicker">Batch pertama</p>
-                    {interestUrl ? (
-                        <h2>
-                            Mau tahu kapan
-                            <br />
-                            Sisi siap?
-                        </h2>
-                    ) : (
-                        <>
-                            <h2>Sisi sedang kami siapkan.</h2>
-                            <p class="closed-note">
-                                Pendaftaran minat belum dibuka.
-                            </p>
-                        </>
-                    )}
+                    <h2>
+                        Mau tahu kapan
+                        <br />
+                        Sisi siap?
+                    </h2>
                 </div>
                 <div class="interest-action">
-                    {interestUrl && (
-                        <>
-                            <p>
-                                Daftar untuk dapat kabar saat batch pertama
-                                siap.
-                            </p>
-                            <a
-                                class="button button-light"
-                                href={interestUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Saya tertarik <span aria-hidden="true">↗</span>
-                            </a>
-                        </>
+                    <p>Daftar untuk dapat kabar saat batch pertama siap.</p>
+                    {interestUrl ? (
+                        <a
+                            class="button"
+                            href={interestUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Saya tertarik
+                        </a>
+                    ) : (
+                        <p class="closed-note">
+                            Pendaftaran minat belum dibuka.
+                        </p>
                     )}
+                </div>
+                <div class="dots dots-footer" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
                 </div>
             </div>
         </section>
@@ -242,30 +252,44 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
                 expression: "happy",
             },
         ];
-        const buttons = [...document.querySelectorAll(".step")];
-        const setStage = (index) => {
-            const stage = stages[index];
-            document.querySelector("#userMessage").textContent = stage.user;
-            const reply = document.querySelector("#momoReply");
-            reply.textContent = stage.reply;
-            reply.hidden = !stage.reply;
-            document.querySelector("#thinking").hidden = index !== 1;
-            document.querySelector("#faceCaption").textContent = stage.face;
-            document.querySelector("#face").className =
-                `device demo-device ${stage.expression}`;
-            document
-                .querySelector("#face")
-                .setAttribute("aria-label", stage.face);
-            document.querySelector("#stepHint").textContent = stage.status;
-            buttons.forEach((button, i) => {
-                button.classList.toggle("active", i === index);
-                button.setAttribute("aria-pressed", String(i === index));
+        const buttons = Array.from(
+            document.querySelectorAll<HTMLButtonElement>(".step"),
+        );
+        function setStage(index: number) {
+            const s = stages[index];
+            const userMessage =
+                document.querySelector<HTMLElement>("#userMessage");
+            const reply = document.querySelector<HTMLElement>("#momoReply");
+            const thinking = document.querySelector<HTMLElement>("#thinking");
+            const faceCaption =
+                document.querySelector<HTMLElement>("#faceCaption");
+            const face = document.querySelector<HTMLElement>("#face");
+            const stepHint = document.querySelector<HTMLElement>("#stepHint");
+            if (
+                !s ||
+                !userMessage ||
+                !reply ||
+                !thinking ||
+                !faceCaption ||
+                !face ||
+                !stepHint
+            )
+                return;
+            userMessage.textContent = s.user;
+            reply.textContent = s.reply;
+            reply.hidden = !s.reply;
+            thinking.hidden = index !== 1;
+            faceCaption.textContent = s.face;
+            face.className = `device demo-device ${s.expression}`;
+            face.setAttribute("aria-label", s.face);
+            stepHint.textContent = s.status;
+            buttons.forEach((b, i) => {
+                b.classList.toggle("active", i === index);
+                b.setAttribute("aria-pressed", String(i === index));
             });
-        };
-        buttons.forEach((button) =>
-            button.addEventListener("click", () =>
-                setStage(Number(button.dataset.step)),
-            ),
+        }
+        buttons.forEach((b) =>
+            b.addEventListener("click", () => setStage(Number(b.dataset.step))),
         );
         setStage(0);
     </script>
@@ -275,15 +299,13 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
         }
         :global(html) {
             scroll-behavior: smooth;
-            scroll-padding-top: 76px;
         }
         :global(body) {
             margin: 0;
-            background: #f7f8f4;
-            color: #17242c;
+            background: #e5f7ed;
+            color: #17392f;
             font-family:
-                Inter,
-                ui-sans-serif,
+                ui-rounded,
                 system-ui,
                 -apple-system,
                 "Segoe UI",
@@ -297,110 +319,102 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
             font: inherit;
         }
         .wrap {
-            width: min(1120px, calc(100% - 64px));
+            width: min(1120px, calc(100% - 48px));
             margin-inline: auto;
         }
-        .site-header {
-            border-bottom: 1px solid #e5e9e4;
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: #fff6e8;
+            padding-bottom: 56px;
         }
-        .nav {
-            height: 72px;
+        .header {
+            height: 64px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-        }
-        .nav > a:last-child {
-            font-size: 14px;
-            font-weight: 650;
-        }
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            flex: none;
+            position: relative;
+            z-index: 1;
         }
         .brand img {
             display: block;
-            width: 160px;
-            max-width: 100%;
+            width: 116px;
             height: auto;
         }
-        .hero {
-            min-height: 495px;
+        .hero-inner {
             display: grid;
-            grid-template-columns: 0.92fr 1.08fr;
+            grid-template-columns: 1fr 1fr;
             align-items: center;
-            gap: 44px;
-            padding-block: 54px;
+            gap: 38px;
+        }
+        .hero-copy {
+            padding: 20px 0;
         }
         .hero h1,
-        .section-heading h2,
-        .personal h2,
+        .demo h2,
         .interest h2 {
-            font-size: clamp(48px, 6.2vw, 74px);
+            font-size: clamp(46px, 6vw, 72px);
             line-height: 1;
-            letter-spacing: -0.065em;
+            letter-spacing: -0.055em;
             margin: 0;
-            font-weight: 720;
+            font-weight: 800;
         }
         .intro {
             font-size: 17px;
-            line-height: 1.65;
-            color: #536268;
-            max-width: 410px;
-            margin: 22px 0 25px;
+            line-height: 1.55;
+            max-width: 440px;
+            margin: 18px 0 22px;
+            color: #36574b;
         }
         .button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 22px;
-            background: #c7f466;
-            color: #1a292f;
-            padding: 15px 20px;
-            border: 0;
-            border-radius: 7px;
-            font-weight: 740;
-            font-size: 14px;
             min-height: 50px;
-            cursor: pointer;
-            transition:
-                transform 0.2s,
-                background 0.2s;
+            padding: 13px 25px;
+            background: #17392f;
+            color: white;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 750;
+            transition: transform 0.18s;
         }
         .button:hover {
             transform: translateY(-2px);
-            background: #b8e858;
         }
         .button:focus-visible,
         .step:focus-visible,
         a:focus-visible {
-            outline: 3px solid #267d81;
+            outline: 3px solid #c86e61;
             outline-offset: 4px;
         }
-        .hero-art {
+        .closed-note {
+            font-size: 14px;
+            font-weight: 650;
+            color: #36574b;
             margin: 0;
-            height: 400px;
-            position: relative;
+        }
+        .hero-art {
+            height: 330px;
+            margin: 0;
             display: grid;
             place-items: center;
-            background: #d9efec;
-            border-radius: 12px;
-            overflow: hidden;
+            position: relative;
+            background: #f9e8d3;
+            border-radius: 24px;
         }
         .hero-art figcaption {
             position: absolute;
             right: 15px;
             bottom: 14px;
-            background: #f7f8f4;
-            padding: 8px 12px;
+            background: #fff6e8;
+            padding: 7px 12px;
             border-radius: 30px;
             font-size: 12px;
-            font-weight: 650;
+            font-weight: 700;
         }
         .device {
             width: 185px;
             height: 276px;
-            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -410,24 +424,24 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
             width: 174px;
             height: 110px;
             border-radius: 22px;
-            background: #202b36;
+            background: #17392f;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 32px;
-            box-shadow: inset 0 0 0 5px #33424b;
+            box-shadow: inset 0 0 0 5px #285744;
         }
-        .device-eye {
+        .screen i {
             width: 20px;
             height: 31px;
             border-radius: 50%;
-            background: #b9f1e7;
+            background: #a9e9cf;
             transition: all 0.25s;
         }
         .device-base {
             width: 158px;
             height: 96px;
-            background: #34434b;
+            background: #42735d;
             border-radius: 10px 10px 28px 28px;
             position: relative;
             margin-top: -1px;
@@ -435,76 +449,115 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
         .device-base:after {
             content: "";
             position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: auto 0 0;
             height: 13px;
             border-radius: 0 0 28px 28px;
-            background: #202b36;
+            background: #17392f;
         }
-        .demo-section {
-            background: #e8f1ec;
-            padding: 64px 0 68px;
+        .dots {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 9px;
         }
-        .section-heading {
+        .dots i {
+            display: block;
+            border-radius: 50%;
+        }
+        .dots-top {
+            right: 6%;
+            top: 28px;
+        }
+        .dots-bottom {
+            left: 5%;
+            bottom: 18px;
+        }
+        .dots i:nth-child(1) {
+            width: 8px;
+            height: 8px;
+            background: #e99582;
+        }
+        .dots i:nth-child(2) {
+            width: 13px;
+            height: 13px;
+            background: #a9e9cf;
+        }
+        .dots i:nth-child(3) {
+            width: 6px;
+            height: 6px;
+            background: #f2d16a;
+        }
+        .dots i:nth-child(4) {
+            width: 10px;
+            height: 10px;
+            background: #e99582;
+        }
+        .dots i:nth-child(5) {
+            width: 7px;
+            height: 7px;
+            background: #f2d16a;
+        }
+        .demo {
+            background: #e5f7ed;
+            padding: 56px 0 52px;
+        }
+        .demo-heading {
             display: flex;
             align-items: end;
             justify-content: space-between;
-            margin-bottom: 28px;
+            gap: 20px;
+            margin-bottom: 22px;
         }
-        .section-heading h2,
-        .personal h2,
-        .interest h2 {
-            font-size: clamp(40px, 4.8vw, 56px);
+        .demo h2 {
+            font-size: clamp(38px, 4.7vw, 54px);
+        }
+        .demo-heading p,
+        .personal p,
+        .interest-action p {
+            color: #446759;
+            line-height: 1.55;
+            margin: 12px 0 0;
         }
         .sim-label {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 8px;
             font-size: 13px;
-            color: #365e5b;
-            background: #d4e5da;
-            padding: 10px 14px;
-            border-radius: 40px;
-            margin-bottom: 4px;
+            white-space: nowrap;
+            background: #d2efde;
+            padding: 9px 13px;
+            border-radius: 30px;
         }
         .sim-label i,
         .online {
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: #59a874;
+            background: #498c65;
         }
         .demo-grid {
             display: grid;
-            grid-template-columns: 0.85fr 1.15fr;
-            gap: 22px;
-            align-items: stretch;
+            grid-template-columns: 0.82fr 1.18fr;
+            gap: 20px;
         }
         .demo-visual {
-            min-height: 365px;
-            position: relative;
-            border-radius: 8px;
-            background: #b9ddd8;
+            min-height: 300px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 11px;
+            gap: 0;
         }
         .demo-device {
-            transform: scale(0.83);
-            margin-block: -22px;
+            transform: scale(0.82);
+            margin-block: -24px;
         }
-        .face-caption {
+        .face-caption,
+        #faceCaption {
             margin: 0;
+            color: #315b49;
             font-size: 13px;
-            color: #304b4a;
-            font-weight: 650;
-        }
-        .demo-controls {
-            display: flex;
-            flex-direction: column;
+            font-weight: 700;
         }
         .steps {
             display: grid;
@@ -512,57 +565,51 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
             gap: 7px;
         }
         .step {
-            border: 1px solid #d9e4dc;
-            background: #fff;
-            border-radius: 6px;
-            padding: 11px 8px;
-            color: #536268;
+            border: 0;
+            border-radius: 30px;
+            background: #f7fff9;
+            padding: 12px 7px;
+            color: #36574b;
             font-size: 12px;
+            min-height: 47px;
             cursor: pointer;
-            min-height: 50px;
         }
         .step.active {
-            border-color: #80ae8c;
-            background: #f0f8ed;
-            color: #243731;
+            background: #17392f;
+            color: white;
             font-weight: 700;
         }
         .hint {
             font-size: 13px;
-            color: #547568;
-            margin: 13px 0;
+            color: #446759;
+            margin: 10px 0;
         }
-        .chat-panel {
-            background: #fff;
-            border-radius: 8px;
-            padding: 20px;
-            flex: 1;
+        .chat {
+            background: #f7fff9;
+            border-radius: 16px;
+            padding: 17px;
         }
         .chat-top {
             display: flex;
             align-items: center;
-            gap: 12px;
-            border-bottom: 1px solid #edf0ed;
-            padding-bottom: 15px;
+            gap: 10px;
         }
         .avatar {
-            width: 36px;
-            height: 36px;
             display: grid;
             place-items: center;
-            border-radius: 12px;
-            background: #c7f466;
-            font-size: 20px;
-            font-weight: 750;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #f2d16a;
+            font-weight: 800;
         }
-        .chat-top strong,
+        .chat-top b,
         .chat-top small {
             display: block;
         }
         .chat-top small {
             font-size: 12px;
-            color: #83918d;
-            margin-top: 3px;
+            color: #71877c;
         }
         .online {
             margin-left: auto;
@@ -570,34 +617,31 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
         .messages {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            padding: 22px 0 6px;
-            min-height: 97px;
+            gap: 9px;
+            padding: 15px 0 3px;
+            min-height: 80px;
         }
         .bubble {
             font-size: 14px;
             line-height: 1.5;
-            padding: 12px 14px;
-            border-radius: 14px;
+            padding: 11px 14px;
+            border-radius: 15px;
             max-width: 88%;
         }
-        .bubble.momo {
-            align-self: flex-start;
-            background: #eff4ef;
-            border-bottom-left-radius: 4px;
-        }
-        .bubble.you {
+        .you {
             align-self: flex-end;
-            background: #d5eddf;
-            border-bottom-right-radius: 4px;
+            background: #d6f0de;
+        }
+        .momo {
+            align-self: flex-start;
+            background: #e5f7ed;
         }
         .thinking {
             display: flex;
             align-items: center;
             gap: 4px;
-            color: #71827d;
+            color: #557264;
             font-size: 12px;
-            padding: 0 0 8px;
         }
         .thinking[hidden] {
             display: none;
@@ -606,7 +650,7 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
             width: 5px;
             height: 5px;
             border-radius: 50%;
-            background: #6aa393;
+            background: #498c65;
             animation: pulse 0.9s infinite alternate;
         }
         .thinking i:nth-child(2) {
@@ -618,120 +662,92 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
         .thinking span {
             margin-left: 5px;
         }
-        .device.thinking .device-eye {
+        .device.thinking .screen i {
             height: 9px;
             border-radius: 8px 8px 3px 3px;
             transform: translateY(-5px);
         }
-        .device.happy .device-eye {
+        .device.happy .screen i {
             height: 16px;
             border-radius: 50% 50% 3px 3px;
             transform: translateY(-3px);
         }
         .personal {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr auto;
             align-items: center;
-            gap: 70px;
-            padding-block: 78px;
+            gap: 32px;
+            padding-top: 48px;
         }
-        .setup-visual {
-            height: 300px;
-            background: #f0e9d6;
-            display: grid;
-            place-items: center;
+        .personal h2 {
+            font-size: clamp(34px, 4vw, 46px);
+            margin: 0;
+            letter-spacing: -0.04em;
         }
-        .setup-card {
-            width: min(320px, calc(100% - 40px));
-            padding: 23px;
-            background: #fff;
-            border: 1px solid #e7e5da;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px #27352b12;
+        .personal p {
+            margin-top: 9px;
+            max-width: 450px;
         }
-        .setup-icon {
-            display: grid;
-            place-items: center;
-            width: 34px;
-            height: 34px;
-            background: #c7f466;
-            border-radius: 10px;
-            font-weight: 800;
-            margin-bottom: 19px;
+        .setup {
+            min-width: 240px;
         }
-        .setup-card label,
-        .setup-card small {
+        .setup label {
             display: block;
-            color: #78847e;
             font-size: 12px;
+            color: #557264;
         }
-        .name-field {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 8px 0 13px;
-            padding: 13px;
-            border: 1px solid #dce4dd;
-            border-radius: 6px;
-            font-size: 15px;
-            font-weight: 650;
-        }
-        .name-field span {
-            color: #6c8881;
-        }
-        .setup-card small {
-            font-size: 11px;
-        }
-        .personal .intro {
-            margin-bottom: 0;
+        .setup strong {
+            display: block;
+            margin-top: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #9ecdb0;
+            font-size: 18px;
         }
         .interest {
-            background: #243c3d;
-            color: #f6f8f1;
-            padding: 62px 0;
+            position: relative;
+            overflow: hidden;
+            background: #f0e8fc;
+            padding: 58px 0;
         }
         .interest-inner {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 40px;
-        }
-        .kicker {
-            font-size: 13px;
-            color: #b8d5a0;
-            font-weight: 700;
-            margin: 0 0 15px;
+            justify-content: space-between;
+            gap: 36px;
+            position: relative;
         }
         .interest h2 {
-            font-size: clamp(42px, 5vw, 56px);
+            font-size: clamp(42px, 5vw, 58px);
+        }
+        .kicker {
+            margin: 0 0 12px;
+            color: #577261;
+            font-weight: 750;
+            font-size: 13px;
         }
         .interest-action {
-            max-width: 340px;
+            max-width: 360px;
         }
         .interest-action p {
-            color: #d2ddd5;
-            line-height: 1.6;
-            margin: 0 0 18px;
+            margin: 0 0 17px;
         }
-        .button-light {
-            background: #c7f466;
-        }
-        .interest-action .closed-note {
-            margin: 0;
+        .dots-footer {
+            right: 0;
+            bottom: 0;
         }
         .footer {
-            min-height: 76px;
+            min-height: 74px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            color: #72807b;
+            color: #557264;
             font-size: 12px;
         }
-        .footer .brand {
-            color: #17242c;
+        .footer .brand img {
+            width: 105px;
         }
         .footer > a:last-child {
-            font-weight: 650;
+            font-weight: 700;
         }
         @keyframes pulse {
             to {
@@ -743,114 +759,138 @@ const interestUrl = import.meta.env.PUBLIC_INTEREST_URL;
             .wrap {
                 width: calc(100% - 40px);
             }
-            .nav {
-                height: 64px;
-            }
             .hero {
+                padding-bottom: 32px;
+            }
+            .header {
+                height: 54px;
+            }
+            .brand img {
+                width: 104px;
+            }
+            .hero-inner {
                 grid-template-columns: 1fr;
-                gap: 26px;
-                padding-block: 43px 38px;
-                min-height: auto;
+                gap: 12px;
+            }
+            .hero-copy {
+                padding: 6px 0 0;
             }
             .hero h1 {
-                font-size: 54px;
+                font-size: clamp(42px, 12vw, 50px);
             }
-            .hero .intro {
+            .intro {
                 font-size: 15px;
-                margin: 17px 0 21px;
+                line-height: 1.45;
+                margin: 11px 0 14px;
+            }
+            .hero .button {
+                min-height: 45px;
+                padding: 10px 23px;
             }
             .hero-art {
-                height: 320px;
+                height: 224px;
+                border-radius: 20px;
             }
-            .demo-section {
-                padding: 50px 0;
+            .hero-art .device {
+                transform: scale(0.7);
             }
-            .section-heading {
+            .dots-top {
+                top: 22px;
+                right: 3%;
+                gap: 6px;
+            }
+            .dots-bottom {
+                left: 3%;
+                bottom: 8px;
+                gap: 6px;
+            }
+            .demo {
+                padding: 39px 0 40px;
+            }
+            .demo-heading {
                 display: block;
-                margin-bottom: 21px;
+                margin-bottom: 14px;
             }
-            .section-heading h2 {
-                font-size: 42px;
+            .demo h2 {
+                font-size: 37px;
+            }
+            .demo-heading p {
+                font-size: 14px;
+                margin-top: 7px;
             }
             .sim-label {
                 width: max-content;
-                margin-top: 17px;
+                margin-top: 12px;
+                font-size: 12px;
             }
             .demo-grid {
                 grid-template-columns: 1fr;
-                gap: 13px;
+                gap: 9px;
             }
             .demo-visual {
-                min-height: 270px;
-                order: 0;
+                min-height: 210px;
             }
             .demo-device {
-                transform: scale(0.69);
-                margin-block: -39px;
-            }
-            .demo-controls {
-                display: contents;
+                transform: scale(0.6);
+                margin-block: -46px;
             }
             .steps {
-                order: 1;
-                gap: 5px;
+                gap: 4px;
             }
             .step {
                 font-size: 10px;
-                padding: 9px 4px;
-                min-height: 54px;
+                padding: 9px 3px;
+                min-height: 46px;
             }
             .hint {
-                order: 2;
-                margin: 0 0 3px;
+                font-size: 12px;
+                margin: 6px 0;
             }
-            .chat-panel {
-                order: 3;
-                min-height: 145px;
-                padding: 16px;
+            .chat {
+                padding: 14px;
             }
             .messages {
-                min-height: 81px;
-                padding-top: 16px;
+                min-height: 68px;
+                padding-top: 11px;
             }
             .personal {
                 grid-template-columns: 1fr;
-                gap: 25px;
-                padding-block: 58px;
-            }
-            .setup-visual {
-                height: 260px;
-                order: 2;
-            }
-            .personal-copy {
-                order: 1;
+                gap: 13px;
+                padding-top: 32px;
             }
             .personal h2 {
-                font-size: 44px;
+                font-size: 34px;
             }
-            .personal .intro {
-                font-size: 15px;
-                margin-top: 15px;
+            .personal p {
+                font-size: 14px;
+                margin-top: 7px;
+            }
+            .setup {
+                min-width: 0;
             }
             .interest {
-                padding: 50px 0;
+                padding: 41px 0;
             }
             .interest-inner {
                 display: block;
             }
             .interest h2 {
-                font-size: 45px;
+                font-size: 42px;
             }
             .interest-action {
-                margin-top: 23px;
+                margin-top: 15px;
+            }
+            .interest-action p {
+                font-size: 14px;
+                margin-bottom: 14px;
             }
             .footer {
-                min-height: 94px;
+                min-height: 80px;
+                gap: 10px;
                 flex-wrap: wrap;
-                gap: 8px;
-                padding-block: 16px;
+                padding-block: 13px;
             }
-            .footer > span {
+            .footer span {
                 order: 3;
                 width: 100%;
             }
